@@ -1,0 +1,22 @@
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/build/
+
+# Java build output
+**/target/
+*.class
+
+# Local data and credentials
+**/data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
