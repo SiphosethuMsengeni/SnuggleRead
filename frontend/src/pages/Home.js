@@ -6,6 +6,7 @@ import IconBook from '../assets/icons/book.svg';
 import IconCart from '../assets/icons/cart.svg';
 import IconDelivery from '../assets/icons/delivery.svg';
 import IconStar from '../assets/icons/star.svg';
+import BookshelfIllustration from '../assets/bookshelf.svg';
 
 const HomeEnhanced = () => {
   const { user } = useAuth();
@@ -66,8 +67,7 @@ const HomeEnhanced = () => {
                 </div>
               </div>
               <div className="hero-image">
-                {/* hero-books.jpg was missing from public/images; use existing bookshelf-small.jpg to avoid proxy errors */}
-                <img src="/images/bookshelf-small.jpg" alt="University Books" />
+                <img src={BookshelfIllustration} alt="A collection of books arranged on a bookshelf" />
               </div>
             </div>
           </div>

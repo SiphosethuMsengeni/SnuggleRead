@@ -84,11 +84,12 @@ const HeaderEnhanced = () => {
       <div className="main-nav">
         <div className="container">
           <div className="nav-left">
-            <Link to="/" className="logo">
+            <Link to="/" className="logo" aria-label="Snuggle Read home">
               {logoLoaded && (
                 <img 
                   src={logo} 
-                  alt="Snuggle Read" 
+                  alt=""
+                  aria-hidden="true"
                   className="logo-img"
                   onError={() => setLogoLoaded(false)}
                 />
@@ -109,15 +110,15 @@ const HeaderEnhanced = () => {
 
           <div className="nav-center">
             <nav id="main-menu" className={`main-menu ${menuOpen ? 'open' : ''}`}>
-              <Link to="/" className="nav-item">Home</Link>
+              <Link to="/" className="nav-item" onClick={() => setMenuOpen(false)}>Home</Link>
               {/* If current user is admin (store manager), show manager links instead of shopper nav */}
               {user?.role && user.role.toUpperCase() === 'ADMIN' ? (
                 <>
-                  <Link to="/admin" className="nav-item">Manager Dashboard</Link>
-                  <Link to="/admin/orders" className="nav-item">Manage Orders</Link>
+                  <Link to="/admin" className="nav-item" onClick={() => setMenuOpen(false)}>Manager Dashboard</Link>
+                  <Link to="/admin/orders" className="nav-item" onClick={() => setMenuOpen(false)}>Manage Orders</Link>
                 </>
               ) : (
-                <Link to="/books" className="nav-item">Shop Books</Link>
+                <Link to="/books" className="nav-item" onClick={() => setMenuOpen(false)}>Shop Books</Link>
               )}
               {/* Genre Dropdown */}
               <div className="dropdown" onMouseLeave={() => setGenreDropdownOpen(false)}>
@@ -170,11 +171,12 @@ const HeaderEnhanced = () => {
                   <input 
                     type="text" 
                     placeholder="Search books..." 
+                    aria-label="Search books"
                     className="search-input"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
-                  <button type="submit" className="search-btn">🔍</button>
+                  <button type="submit" className="search-btn" aria-label="Submit book search">🔍</button>
                 </form>
             </div>
             {/* If user is admin (store manager), show Add Book button instead of cart */}
